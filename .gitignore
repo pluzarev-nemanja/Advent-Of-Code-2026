@@ -43,3 +43,6 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Local notes ###
+KOTLIN_STDLIB_CHEATSHEET.md

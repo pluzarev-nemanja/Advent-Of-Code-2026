@@ -14,7 +14,7 @@ class DaysTest {
 
     @TestFactory
     fun days() = listOf(
-        Answer(Day01),
+        Answer(Day01, partOne = 164978112, partTwo = 115458408),
     ).map { answer ->
         DynamicTest.dynamicTest("Day ${answer.day.number} - ${answer.day.title}") {
             answer.day.partOneExamples.forEach { example ->

@@ -1,0 +1,35 @@
+import com.nemanjapluzarev.days.Day
+import com.nemanjapluzarev.days.Day01
+import org.junit.jupiter.api.DynamicTest
+import org.junit.jupiter.api.TestFactory
+import kotlin.test.assertEquals
+
+class DaysTest {
+
+    data class Answer<Part1, Part2>(
+        val day: Day<Part1, Part2>,
+        val partOne: Part1? = null,
+        val partTwo: Part2? = null,
+    )
+
+    @TestFactory
+    fun days() = listOf(
+        Answer(Day01),
+    ).map { answer ->
+        DynamicTest.dynamicTest("Day ${answer.day.number} - ${answer.day.title}") {
+            answer.day.partOneExamples.forEach { example ->
+                assertEquals(example.expected, answer.day.partOne(example.input))
+            }
+            answer.partOne?.let { expected ->
+                assertEquals(expected, answer.day.partOne())
+            }
+
+            answer.day.partTwoExamples.forEach { example ->
+                assertEquals(example.expected, answer.day.partTwo(example.input))
+            }
+            answer.partTwo?.let { expected ->
+                assertEquals(expected, answer.day.partTwo())
+            }
+        }
+    }
+}

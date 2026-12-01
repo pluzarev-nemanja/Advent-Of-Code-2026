@@ -1,16 +1,26 @@
 package com.nemanjapluzarev
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import com.nemanjapluzarev.days.Day
+import com.nemanjapluzarev.days.Day01
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+private val days: List<Day<*, *>> = listOf(
+    Day01,
+)
+
+fun main(args: Array<String>) {
+    if (args.isNotEmpty()) {
+        val number = args.first().toInt()
+        val day = days.find { it.number == number }
+            ?: error("Day $number not found")
+        printDay(day)
+    } else {
+        days.forEach(::printDay)
     }
+}
+private fun printDay(day: Day<*, *>) {
+    val header = "=== Day ${day.number.toString().padStart(2, '0')}: ${day.title} ==="
+    println(header)
+    println("|> Part 1: ${day.partOne()}")
+    println("|> Part 2: ${day.partTwo()}")
+    println("=".repeat(header.length))
 }

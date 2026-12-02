@@ -1,5 +1,6 @@
 import com.nemanjapluzarev.days.Day
 import com.nemanjapluzarev.days.Day01
+import com.nemanjapluzarev.days.Day02
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.TestFactory
 import kotlin.test.assertEquals
@@ -15,6 +16,7 @@ class DaysTest {
     @TestFactory
     fun days() = listOf(
         Answer(Day01, partOne = 164978112, partTwo = 115458408),
+        Answer(Day02, partOne = 3692, partTwo = 6079),
     ).map { answer ->
         DynamicTest.dynamicTest("Day ${answer.day.number} - ${answer.day.title}") {
             answer.day.partOneExamples.forEach { example ->

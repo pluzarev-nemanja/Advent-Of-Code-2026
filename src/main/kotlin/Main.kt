@@ -3,10 +3,12 @@ package com.nemanjapluzarev
 import com.nemanjapluzarev.days.Day
 import com.nemanjapluzarev.days.Day01
 import com.nemanjapluzarev.days.Day02
+import com.nemanjapluzarev.days.Day03
 
 private val days: List<Day<*, *>> = listOf(
     Day01,
     Day02,
+    Day03,
 )
 
 fun main(args: Array<String>) {

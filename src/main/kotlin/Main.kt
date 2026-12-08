@@ -1,16 +1,13 @@
 package com.nemanjapluzarev
 
-import com.nemanjapluzarev.days.Day
-import com.nemanjapluzarev.days.Day01
-import com.nemanjapluzarev.days.Day02
-import com.nemanjapluzarev.days.Day03
-import com.nemanjapluzarev.days.Day04
+import com.nemanjapluzarev.days.*
 
 private val days: List<Day<*, *>> = listOf(
     Day01,
     Day02,
     Day03,
     Day04,
+    Day05,
 )
 
 fun main(args: Array<String>) {
@@ -23,6 +20,7 @@ fun main(args: Array<String>) {
         days.forEach(::printDay)
     }
 }
+
 private fun printDay(day: Day<*, *>) {
     val header = "=== Day ${day.number.toString().padStart(2, '0')}: ${day.title} ==="
     println(header)

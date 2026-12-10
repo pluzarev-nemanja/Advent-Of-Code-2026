@@ -20,6 +20,7 @@ class DaysTest {
         Answer(Day05, partOne = 23444, partTwo = 40914088),
         Answer(Day06, partOne = 1562, partTwo = "33,38"),
         Answer(Day07, partOne = 15794 to 14080, partTwo = 11968 to 14206),
+        Answer(Day08, partOne = "pwdqrbdgkpbqrgkp", partTwo = "pwrgkbpwdqrggdbp")
     ).map { answer ->
         DynamicTest.dynamicTest("Day ${answer.day.number} - ${answer.day.title}") {
             answer.day.partOneExamples.forEach { example ->

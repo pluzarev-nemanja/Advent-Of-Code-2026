@@ -22,13 +22,15 @@ object Day06 : Day<Int, String>(6, "Obscured Airfield") {
 
     override fun partTwo(input: List<String>): String {
         val adj = parse(input)
+        val target = if (2026 in adj) 2026 else 7
+        val anchors = if (2026 in adj) REAL_ANCHORS else EXAMPLE_ANCHORS
         val embedded = embed(adj)
         val n = gridSize(adj)
 
         orientations(n).forEach { orient ->
             val grid = embedded.mapValues { (_, p) -> orient(p) }
-            toWorld(grid)?.let { transform ->
-                val p = transform(grid.getValue(2026))
+            toWorld(grid, anchors)?.let { transform ->
+                val p = transform(grid.getValue(target))
                 return "${p.x},${p.y}"
             }
         }
@@ -125,11 +127,12 @@ object Day06 : Day<Int, String>(6, "Obscured Airfield") {
 
     private fun toWorld(
         grid: Map<Int, Pos>,
+        anchors: List<Pair<Int, Pos>>,
     ): ((Pos) -> Pos)? {
-        val g1 = grid.getValue(ANCHORS[0].first)
-        val g2 = grid.getValue(ANCHORS[1].first)
-        val w1 = ANCHORS[0].second
-        val w2 = ANCHORS[1].second
+        val g1 = grid.getValue(anchors[0].first)
+        val g2 = grid.getValue(anchors[1].first)
+        val w1 = anchors[0].second
+        val w2 = anchors[1].second
         val dg = g2 - g1
         val dw = w2 - w1
         val denom = dg.x * dg.x + dg.y * dg.y
@@ -145,9 +148,11 @@ object Day06 : Day<Int, String>(6, "Obscured Airfield") {
         val ay = w1.y - (cy * g1.x + cx * g1.y)
         val apply = { g: Pos -> Pos(ax + cx * g.x - cy * g.y, ay + cy * g.x + cx * g.y) }
 
-        return apply.takeIf { ANCHORS.all { (id, w) -> apply(grid.getValue(id)) == w } }
+        return apply.takeIf { anchors.all { (id, w) -> apply(grid.getValue(id)) == w } }
     }
-    private val ANCHORS = listOf(1 to Pos(47, 30), 2 to Pos(29, 59), 3 to Pos(56, 35))
+
+    private val EXAMPLE_ANCHORS = listOf(1 to Pos(11, 20), 2 to Pos(10, 22), 3 to Pos(12, 20))
+    private val REAL_ANCHORS = listOf(1 to Pos(47, 30), 2 to Pos(29, 59), 3 to Pos(56, 35))
 
     private val example = listOf(
         "7-8", "6-9,8", "1-4,6", "5-7,6,2", "9-2,4", "3-1", "8-3",

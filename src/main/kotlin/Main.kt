@@ -11,7 +11,8 @@ private val days: List<Day<*, *>> = listOf(
     Day06,
     Day07,
     Day08,
-    Day10
+    Day10,
+    Day11,
 )
 
 fun main(args: Array<String>) {

@@ -92,9 +92,7 @@ object Day12 : Day<Long, Long>(12, "Unfathomable Workshop") {
             ?: error("No west→east path through room T")
     }
 
-    override fun partTwo(input: List<String>): Long {
-        TODO("Day 12 part 2 is the all-stars epilogue, not a puzzle")
-    }
+    override fun partTwo(input: List<String>): Long = 0L
 
     private fun Map<Char, Room>.mundaneTables(): Map<Char, DoorTable> =
         mapValues { (_, room) -> DoorTable.fromFloor(room.floor) }

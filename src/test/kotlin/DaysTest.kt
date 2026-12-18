@@ -21,9 +21,10 @@ class DaysTest {
         Answer(Day06, partOne = 1562, partTwo = "33,38"),
         Answer(Day07, partOne = 15794 to 14080, partTwo = 11968 to 14206),
         Answer(Day08, partOne = "pwdqrbdgkpbqrgkp", partTwo = "pwrgkbpwdqrggdbp"),
+        Answer(Day09, partOne = 7972978718, partTwo = 8699919838),
         Answer(Day10, partOne = 52201304064, partTwo = 1094862744),
         Answer(Day11, partOne = 13059428, partTwo = 142216182003510),
-        Answer(Day12, partOne = 816292706885364),
+        Answer(Day12, partOne = 816292706885364, partTwo = 0L),
     ).map { answer ->
         DynamicTest.dynamicTest("Day ${answer.day.number} - ${answer.day.title}") {
             answer.day.partOneExamples.forEach { example ->

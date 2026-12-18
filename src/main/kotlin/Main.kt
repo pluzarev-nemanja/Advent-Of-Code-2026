@@ -11,6 +11,7 @@ private val days: List<Day<*, *>> = listOf(
     Day06,
     Day07,
     Day08,
+    Day09,
     Day10,
     Day11,
     Day12,
